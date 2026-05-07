@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📝 My Todo List</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 커스텀 CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-100 min-h-screen flex items-start justify-center pt-16">
+
+  <div class="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
+
+    <!-- 헤더 -->
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">
+      📝 My Todo List
+    </h1>
+
+    <!-- 입력 영역 -->
+    <div class="flex gap-2 mb-6">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="할 일을 입력하세요..."
+        class="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+      <button
+        id="add-btn"
+        class="bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+      >
+        추가
+      </button>
+    </div>
+
+    <!-- Todo 목록 -->
+    <ul id="todo-list" class="divide-y divide-gray-100">
+      <!-- renderTodos()가 여기에 항목을 그립니다 -->
+    </ul>
+
+    <!-- 상태 요약 -->
+    <div
+      id="todo-summary"
+      class="mt-6 text-xs text-gray-400 text-center"
+    >
+      <!-- renderTodos()가 요약 정보를 업데이트합니다 -->
+    </div>
+
+  </div>
+
+  <!-- 앱 로직 -->
+  <script src="app.js"></script>
+</body>
+</html>

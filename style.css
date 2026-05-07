@@ -1,0 +1,53 @@
+/* ─────────────────────────────────────────
+   style.css  - 커스텀 보조 스타일
+   (대부분의 스타일은 Tailwind로 처리)
+   ───────────────────────────────────────── */
+
+/* 기본 폰트 & 박스 모델 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* ─── 입력창 포커스 시 부드러운 확장 효과 ─── */
+#todo-input {
+  transition: box-shadow 0.2s ease;
+}
+
+/* ─── Todo 아이템 hover 시 배경 강조 ─── */
+#todo-list li {
+  border-radius: 8px;
+  padding-left: 8px;
+  padding-right: 8px;
+  transition: background-color 0.15s ease;
+}
+
+#todo-list li:hover {
+  background-color: #f8fafc; /* slate-50 */
+}
+
+/* ─── 체크박스 크기를 좀 더 키움 ─── */
+#todo-list input[type="checkbox"] {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ─── 삭제 버튼 클릭 시 살짝 눌리는 효과 ─── */
+#todo-list button:active {
+  transform: scale(0.92);
+}
+
+/* ─── 빈 목록 안내 문구 애니메이션 ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#todo-list li {
+  animation: fadeIn 0.2s ease;
+}
